@@ -7,7 +7,7 @@ from docx import Document
 
 # --- НАСТРОЙКИ ПУТЕЙ ---
 DESKTOP = os.path.join(os.path.expanduser("~"), "Desktop")
-FOLIO_DIR = os.path.join(DESKTOP, "Фолио")
+FOLIO_DIR = os.path.join(DESKTOP, "Ваша папка")
 
 if not os.path.exists(FOLIO_DIR):
     os.makedirs(FOLIO_DIR)
@@ -16,7 +16,7 @@ if not os.path.exists(FOLIO_DIR):
 def get_random_email():
     return f"qa_test_{random.randint(10000, 99999)}@mail.ru"
 
-# --- ОБНОВЛЕННЫЕ ТЕСТОВЫЕ ДАННЫЕ (23 КЕЙСА) ---
+
 TEST_CASES = [
     {"id": 1, "name": "Валидные данные (Позитив)", "login": f"qa_valid_{random.randint(1000,9999)}", "pass": "StrongPass123!", "pass2": "StrongPass123!", "email": get_random_email(), "expected": "Успешная регистрация", "hint": "Введи ПРАВИЛЬНУЮ капчу"},
     
@@ -105,7 +105,7 @@ def run_framework():
                 page.get_by_role("button", name="Зарегистрироваться").click()
                 time.sleep(3)
                 
-                # 6. ХИТРЫЙ ХОД: Обработка страницы профиля (кнопка "Сохранить")
+                # 6. Обработка страницы профиля (кнопка "Сохранить")
                 try:
                     save_button = page.locator('input[value="Сохранить"]')
                     save_button.wait_for(state="visible", timeout=4000)
@@ -196,7 +196,7 @@ def run_framework():
         word_path = os.path.join(FOLIO_DIR, "4PDA_Bug_Reports.docx")
         doc.save(word_path)
     
-    print(f"\n🏆 ВСЕ ГОТОВО! Проверь папку 'Фолио' на рабочем столе.")
+    print(f"\n🏆 ВСЕ ГОТОВО! Проверь папку 'Ваша папка' на рабочем столе.")
 
 if __name__ == "__main__":
     run_framework()
